@@ -1,0 +1,52 @@
+[project]
+name = "furid-model"
+version = "0.1.0"
+description = "Fursuit head open-set retrieval training with AdaFace"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26.0",
+  "onnx>=1.17.0",
+  "onnxruntime>=1.24.1",
+  "onnxslim>=0.1.46",
+  "onnxscript>=0.2.0",
+  "opencv-python>=4.10.0",
+  "pillow>=10.4.0",
+  "PyYAML>=6.0.2",
+  "scikit-learn>=1.5.0",
+  "timm>=1.0.14",
+  "torch>=2.5.0",
+  "torchvision>=0.20.0",
+  "tqdm>=4.67.0",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchaudio = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[project.scripts]
+furid-train = "furid_model.train:main"
+furid-compare = "furid_model.compare:main"
+furid-eval-pairs = "furid_model.eval_pairs:main"
+furid-find-nearest = "furid_model.find_nearest:main"
+furid-export-onnx = "furid_model.export_onnx:main"
+furid-bench-onnx = "furid_model.bench_onnx:main"
+
+[build-system]
+requires = ["uv_build>=0.10.3,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true

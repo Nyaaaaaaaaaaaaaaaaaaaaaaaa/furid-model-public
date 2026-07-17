@@ -1,0 +1,48 @@
+seed: 42
+
+data:
+  root: ../furid-data-gen/output/chunked_renders
+  val_ratio: 0.2
+  image_size: 224
+  include_base: true
+  include_plus: true
+  plus_weight: 0.9
+
+model:
+  backbone: efficientnet_b0
+  embedding_dim: 512
+  pretrained: true
+
+adaface:
+  scale: 64.0
+  margin: 0.4
+  h: 0.333
+  t_alpha: 1.0
+
+train:
+  epochs: 30
+  batch_size: 128
+  num_workers: 16
+  prefetch_factor: 6
+  lr: 0.0003
+  weight_decay: 0.0001
+  amp: true
+  log_interval: 50
+  save_every_epoch: true
+
+retrieval:
+  use_pk_sampler: true
+  p: 32
+  k: 4
+  triplet_weight: 0.3
+  triplet_margin: 0.2
+
+selection:
+  metric: val_margin
+  mode: max
+  min_delta: 0.0001
+  early_stop_patience: 3
+  margin_num_pos_pairs: 3000
+  margin_num_neg_pairs: 3000
+
+output_dir: runs/effb0
